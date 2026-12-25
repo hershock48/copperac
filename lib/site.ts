@@ -134,6 +134,15 @@ export function currentMonthlySpecials(now: Date = new Date()) {
   return today <= MONTHLY_SPECIALS.through ? MONTHLY_SPECIALS : null;
 }
 
+// Whole days the club is closed, as Detroit calendar dates. The live status
+// chip on every page reads this, so a holiday says "Closed today" instead of
+// "Open now" off the regular clock. Kevin, 25 Dec 2026: closed Christmas
+// Day; regular hours the 26th, New Year's Eve and New Year's Day. Past
+// dates are harmless and can stay as the record.
+export const CLOSED_DATES: readonly { date: string; reason: string }[] = [
+  { date: "2026-12-25", reason: "Christmas" },
+];
+
 export const HOURS = [
   { label: "Monday – Saturday", value: "11:00 AM – 12:00 AM" },
   { label: "Sunday", value: "9:00 AM – 12:00 AM" },
